@@ -1,0 +1,61 @@
+.App {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Button styles */
+.btn {
+  display: inline-block;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: 'Titillium Web', sans-serif;
+}
+
+.btn-primary {
+  background-color: #1E995E;
+  color: white;
+}
+
+.btn-primary:hover {
+  background-color: #178A4F;
+  transform: translateY(-2px);
+}
+
+/* Input styles */
+.input {
+  padding: 12px 16px;
+  border: 1px solid #BDDBC8;
+  border-radius: 8px;
+  font-size: 16px;
+  font-family: 'Titillium Web', sans-serif;
+  transition: border-color 0.3s ease;
+}
+
+.input:focus {
+  outline: none;
+  border-color: #1E995E;
+  box-shadow: 0 0 0 3px rgba(30, 153, 94, 0.1);
+}
+
+/* Section spacing */
+section {
+  padding: 80px 0;
+}
+
+@media (max-width: 768px) {
+  section {
+    padding: 60px 0;
+  }
+}

@@ -1,0 +1,23 @@
+.core-values {
+  background-color: white;
+  padding: 40px 0;
+}
+
+.values-content {
+  text-align: center;
+}
+
+.values-slogan {
+  font-size: 36px;
+  font-weight: 600;
+  color: #1E995E;
+  margin: 0;
+  line-height: 1.2;
+  font-family: 'Titillium Web', sans-serif;
+}
+
+@media (max-width: 768px) {
+  .values-slogan {
+    font-size: 28px;
+  }
+}

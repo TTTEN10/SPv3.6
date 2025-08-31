@@ -1,0 +1,58 @@
+{
+  "name": "safepsy-backend",
+  "version": "3.0.0",
+  "description": "SafePsy Backend API with Web3 integration",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js",
+    "test": "jest",
+    "build": "npm run build:contracts && npm run build:api",
+    "build:contracts": "hardhat compile",
+    "build:api": "echo 'API build complete'",
+    "deploy:contracts": "hardhat run scripts/deploy.js --network mainnet",
+    "deploy:testnet": "hardhat run scripts/deploy.js --network testnet"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "helmet": "^7.1.0",
+    "dotenv": "^16.3.1",
+    "mongoose": "^8.0.3",
+    "bcryptjs": "^2.4.3",
+    "jsonwebtoken": "^9.0.2",
+    "express-rate-limit": "^7.1.5",
+    "express-validator": "^7.0.1",
+    "multer": "^1.4.5-lts.1",
+    "web3": "^4.2.2",
+    "ethers": "^6.8.1",
+    "@openzeppelin/contracts": "^5.0.0",
+    "hardhat": "^2.19.3",
+    "@nomicfoundation/hardhat-toolbox": "^4.0.0",
+    "chai": "^4.3.10",
+    "mocha": "^10.2.0",
+    "nodemailer": "^6.9.7",
+    "redis": "^4.6.10",
+    "socket.io": "^4.7.4",
+    "compression": "^1.7.4",
+    "morgan": "^1.10.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.2",
+    "jest": "^29.7.0",
+    "supertest": "^6.3.3",
+    "@types/node": "^20.10.0",
+    "eslint": "^8.55.0",
+    "prettier": "^3.1.0"
+  },
+  "keywords": [
+    "web3",
+    "blockchain",
+    "therapy",
+    "privacy",
+    "solidity",
+    "ethereum"
+  ],
+  "author": "SafePsy Team",
+  "license": "MIT"
+}

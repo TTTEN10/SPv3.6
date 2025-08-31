@@ -1,0 +1,67 @@
+.waitlist-cta {
+  background-color: #EAE8FF;
+  padding: 35px 0;
+}
+
+.waitlist-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+.waitlist-text {
+  flex: 1;
+}
+
+.waitlist-headline {
+  font-size: 32px;
+  font-weight: 600;
+  color: #001515;
+  margin-bottom: 12px;
+  font-family: 'Titillium Web', sans-serif;
+}
+
+.waitlist-description {
+  font-size: 18px;
+  color: #001515;
+  margin: 0;
+  font-family: 'Noto Sans', sans-serif;
+  font-weight: 300;
+}
+
+.waitlist-form {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.email-input {
+  min-width: 280px;
+}
+
+@media (max-width: 768px) {
+  .waitlist-content {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 24px;
+  }
+  
+  .waitlist-headline {
+    font-size: 24px;
+  }
+  
+  .waitlist-description {
+    font-size: 16px;
+  }
+  
+  .waitlist-form {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .email-input {
+    min-width: auto;
+  }
+}
