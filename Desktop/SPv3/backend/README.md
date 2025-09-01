@@ -65,7 +65,13 @@ backend/
 
 3. **Environment configuration**
    ```bash
+   # Copy the example environment file
    cp env.example .env
+   
+   # Generate secure secrets (recommended)
+   node scripts/generate-secrets.js --generate-file
+   
+   # Or manually edit .env with your configuration
    # Edit .env with your configuration
    ```
 
@@ -163,6 +169,43 @@ PRIVATE_KEY=your-private-key
 - **Helmet**: Security headers
 - **Encryption**: Sensitive data encryption
 - **Privacy Controls**: User-controlled data sharing
+
+### 🔐 Security Best Practices
+
+#### Environment Variables
+- **Never commit `.env` files** to version control
+- Use the provided `env.example` as a template
+- Generate secure secrets using the included script
+- Rotate secrets regularly in production
+
+#### Secret Management
+```bash
+# Generate secure secrets
+node scripts/generate-secrets.js
+
+# Generate only JWT secrets
+node scripts/generate-secrets.js --jwt-only
+
+# Generate only blockchain keys
+node scripts/generate-secrets.js --private-key
+
+# Generate a complete .env file
+node scripts/generate-secrets.js --generate-file
+```
+
+#### Security Checklist
+- [ ] All secrets are in environment variables
+- [ ] No hardcoded credentials in code
+- [ ] Input validation implemented
+- [ ] SQL injection prevention
+- [ ] XSS protection
+- [ ] CSRF protection
+- [ ] Secure headers configured
+- [ ] Error handling without information disclosure
+- [ ] Logging configured
+- [ ] Dependencies updated
+
+For detailed security information, see [SECURITY.md](../SECURITY.md).
 
 ## 🌐 Web3 Integration
 

@@ -9,6 +9,8 @@ require('dotenv').config();
 const connectDB = require('./config/database');
 const connectRedis = require('./config/redis');
 const { initializeWeb3 } = require('./config/web3');
+const securityConfig = require('./config/security');
+const securityMonitoring = require('./middleware/securityMonitoring');
 
 // Import routes
 const authRoutes = require('./routes/auth');
@@ -20,18 +22,28 @@ const waitlistRoutes = require('./routes/waitlist');
 const app = express();
 const PORT = process.env.PORT || 5000;
 
-// Security middleware
-app.use(helmet());
-app.use(cors({
-  origin: process.env.FRONTEND_URL || 'http://localhost:3000',
-  credentials: true
-}));
+// Security middleware with enhanced configuration
+app.use(helmet(securityConfig.helmet));
+
+// CORS configuration
+app.use(cors(securityConfig.cors));
+
+// Additional security headers middleware
+app.use((req, res, next) => {
+  // Set additional security headers
+  Object.entries(securityConfig.additionalHeaders).forEach(([header, value]) => {
+    res.setHeader(header, value);
+  });
+  next();
+});
+
+// Security monitoring middleware
+app.use(securityMonitoring.suspiciousRequestMonitor);
+app.use(securityMonitoring.rateLimitMonitor);
+app.use(securityMonitoring.authMonitor);
 
 // Rate limiting
-const limiter = rateLimit({
-  windowMs: 15 * 60 * 1000, // 15 minutes
-  max: 100 // limit each IP to 100 requests per windowMs
-});
+const limiter = rateLimit(securityConfig.rateLimit);
 app.use('/api/', limiter);
 
 // Body parsing middleware
@@ -50,6 +62,12 @@ app.get('/health', (req, res) => {
     version: '3.0.0',
     environment: process.env.NODE_ENV || 'development'
   });
+});
+
+// Security routes
+app.post('/api/security/csp-report', (req, res) => {
+  securityMonitoring.logCSPViolation(req, res);
+  res.status(204).send();
 });
 
 // API routes

@@ -7,6 +7,7 @@
     "start": "node src/server.js",
     "dev": "nodemon src/server.js",
     "test": "jest",
+    "test:security": "node scripts/test-security-headers.js",
     "build": "npm run build:contracts && npm run build:api",
     "build:contracts": "hardhat compile",
     "build:api": "echo 'API build complete'",
