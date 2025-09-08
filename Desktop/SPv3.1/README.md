@@ -1,13 +1,13 @@
-# SafePsy v3.2 - Decentralized Identity Platform
+# SafePsy - Decentralized Identity Platform
 
 ## 🚀 Project Overview
 
-SafePsy v3.2 is a comprehensive decentralized identity platform built for secure therapy and mental health services. This version includes advanced DID (Decentralized Identity) contracts, Polygon Amoy testnet integration, and enhanced security features.
+SafePsy is a comprehensive decentralized identity platform built for secure therapy and mental health services. This platform includes advanced DID (Decentralized Identity) contracts, Polygon Amoy testnet integration, and enhanced security features.
 
 ## 📁 Project Structure
 
 ```
-SPv3.2/
+SafePsy/
 ├── ai-chatbot/          # AI-powered chatbot service
 ├── backend/             # Node.js/TypeScript backend API
 ├── frontend/            # React frontend application
@@ -64,7 +64,7 @@ SPv3.2/
 1. **Clone the repository**
    ```bash
    git clone https://github.com/TTTEN10/SPv3.2.git
-   cd SPv3.2
+   cd SafePsy
    ```
 
 2. **Install dependencies**
@@ -182,4 +182,4 @@ This project is licensed under the MIT License - see the LICENSE file for detail
 
 ---
 
-**SafePsy v3.2** - Secure, Decentralized, Privacy-First Therapy Platform 🧠🔒
+**SafePsy** - Secure, Decentralized, Privacy-First Therapy Platform 🧠🔒
