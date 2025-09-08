@@ -1,0 +1,293 @@
+# =============================================================================
+# SafePsy v3.2 - Git Ignore Configuration
+# =============================================================================
+
+# =============================================================================
+# ENVIRONMENT & CONFIGURATION FILES
+# =============================================================================
+# Never commit sensitive environment files
+.env
+.env.local
+.env.development
+.env.staging
+.env.production
+.env.test
+*.env
+
+# Configuration files with sensitive data
+config/secrets.js
+config/production.js
+config/staging.js
+
+# =============================================================================
+# NODE.JS DEPENDENCIES
+# =============================================================================
+# Node modules
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+
+# Package manager files
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# =============================================================================
+# BUILD & DISTRIBUTION FILES
+# =============================================================================
+# Build outputs
+dist/
+build/
+out/
+.next/
+.nuxt/
+.vuepress/dist/
+
+# TypeScript build info
+*.tsbuildinfo
+
+# =============================================================================
+# BLOCKCHAIN & WEB3 FILES
+# =============================================================================
+# Hardhat artifacts and cache
+artifacts/
+cache/
+typechain-types/
+
+# Contract deployment artifacts
+deployments/
+.openzeppelin/
+
+# Private keys and wallets
+*.pem
+*.key
+*.wallet
+*.keystore
+
+# =============================================================================
+# DATABASE FILES
+# =============================================================================
+# MongoDB
+*.db
+*.sqlite
+*.sqlite3
+
+# Database dumps
+*.dump
+*.sql
+
+# =============================================================================
+# LOGS & TEMPORARY FILES
+# =============================================================================
+# Log files
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+
+# Runtime data
+pids/
+*.pid
+*.seed
+*.pid.lock
+
+# Coverage directory used by tools like istanbul
+coverage/
+*.lcov
+
+# =============================================================================
+# OPERATING SYSTEM FILES
+# =============================================================================
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon
+._*
+.DocumentRevisions-V100
+.fseventsd
+.Spotlight-V100
+.TemporaryItems
+.Trashes
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+.AppleDB
+.AppleDesktop
+Network Trash Folder
+Temporary Items
+.apdisk
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+*.stackdump
+[Dd]esktop.ini
+$RECYCLE.BIN/
+*.cab
+*.msi
+*.msix
+*.msm
+*.msp
+*.lnk
+
+# Linux
+*~
+.fuse_hidden*
+.directory
+.Trash-*
+.nfs*
+
+# =============================================================================
+# IDE & EDITOR FILES
+# =============================================================================
+# VSCode
+.vscode/
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+!.vscode/*.code-snippets
+
+# IntelliJ IDEA
+.idea/
+*.iws
+*.iml
+*.ipr
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+# Vim
+*.swp
+*.swo
+*~
+
+# Emacs
+*~
+\#*\#
+/.emacs.desktop
+/.emacs.desktop.lock
+*.elc
+auto-save-list
+tramp
+.\#*
+
+# =============================================================================
+# DOCKER FILES
+# =============================================================================
+# Docker
+.dockerignore
+docker-compose.override.yml
+docker-compose.prod.yml
+
+# =============================================================================
+# TESTING FILES
+# =============================================================================
+# Test coverage
+coverage/
+.nyc_output/
+.coverage/
+htmlcov/
+
+# Jest
+.jest/
+
+# =============================================================================
+# SECURITY & MONITORING
+# =============================================================================
+# Security scan results
+security-scan-results/
+vulnerability-reports/
+
+# Monitoring data
+monitoring/
+metrics/
+
+# =============================================================================
+# BACKUP FILES
+# =============================================================================
+# Backup files
+*.bak
+*.backup
+*.old
+*.orig
+*.tmp
+
+# =============================================================================
+# MEDIA FILES (if not needed in repo)
+# =============================================================================
+# Large media files
+*.mp4
+*.avi
+*.mov
+*.wmv
+*.flv
+*.webm
+*.mkv
+
+# High resolution images (keep optimized versions)
+*.psd
+*.ai
+*.sketch
+*.fig
+
+# =============================================================================
+# DOCUMENTATION BUILD FILES
+# =============================================================================
+# Documentation builds
+docs/_build/
+docs/build/
+site/
+
+# =============================================================================
+# MISC FILES
+# =============================================================================
+# Temporary files
+*.tmp
+*.temp
+*.swp
+*.swo
+
+# Archive files
+*.zip
+*.tar.gz
+*.rar
+*.7z
+
+# =============================================================================
+# PROJECT SPECIFIC
+# =============================================================================
+# SafePsy specific files
+uploads/
+temp/
+sessions/
+cache/
+
+# AI Chatbot specific
+ai-chatbot/models/
+ai-chatbot/data/
+ai-chatbot/logs/
+
+# Frontend build artifacts
+frontend/build/
+frontend/dist/
+
+# Backend build artifacts
+backend/dist/
+backend/build/
+
+# =============================================================================
+# NOTES
+# =============================================================================
+# 1. Always review this file before committing
+# 2. Add project-specific patterns as needed
+# 3. Never commit sensitive data (keys, passwords, tokens)
+# 4. Keep build artifacts out of version control
+# 5. Use .env.example files for configuration templates
