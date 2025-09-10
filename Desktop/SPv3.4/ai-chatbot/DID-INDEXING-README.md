@@ -1,9 +1,21 @@
-# DID Event Indexing Service
+# SafePsy AI Chatbot - DID Event Indexing Service
 
-This service provides real-time indexing and mirroring of DID (Decentralized Identity) events from the blockchain to a MongoDB database.
+This service provides AI-powered therapy assistance combined with real-time indexing and mirroring of DID (Decentralized Identity) events from the blockchain to a MongoDB database.
+
+## Overview
+
+The SafePsy AI Chatbot is a comprehensive service that combines intelligent therapy assistance with blockchain event processing. It provides both conversational AI capabilities and real-time DID event indexing for the SafePsy platform.
 
 ## Features
 
+### AI Chatbot Capabilities
+- **Intelligent Responses**: AI-powered therapy assistance
+- **Privacy-First**: Encrypted conversations
+- **Integration Ready**: RESTful API endpoints
+- **Context Awareness**: Maintains conversation context
+- **Therapy Guidelines**: Follows APA and EFPA standards
+
+### DID Event Indexing
 - **Real-time Event Listening**: Listens to DID Registry and DID Storage contract events
 - **Historical Event Processing**: Processes past events for complete data synchronization
 - **DID Pointer Mirroring**: Maintains a mirrored state of all DIDs in MongoDB
@@ -13,18 +25,26 @@ This service provides real-time indexing and mirroring of DID (Decentralized Ide
 
 ## Architecture
 
-### Components
+### Core Components
 
-1. **DIDEventIndexer**: Core service that handles event processing
-2. **EventIndexingService**: Wrapper service for initialization and management
-3. **DIDModels**: MongoDB models for events and DID pointers
-4. **API Routes**: REST endpoints for querying indexed data
+1. **AI Chatbot Service**: Handles therapy conversations and AI responses
+2. **DIDEventIndexer**: Core service that handles event processing
+3. **EventIndexingService**: Wrapper service for initialization and management
+4. **DIDModels**: MongoDB models for events and DID pointers
+5. **API Routes**: REST endpoints for querying indexed data and chatbot interactions
 
 ### Data Flow
 
 ```
 Blockchain Events → Event Indexer → MongoDB → API Endpoints
+User Messages → AI Chatbot → Response Generation → API Endpoints
 ```
+
+### Service Integration
+- **Backend Integration**: Connects to SafePsy backend API
+- **Database Integration**: MongoDB for conversation and event storage
+- **Blockchain Integration**: Real-time event processing
+- **AI Integration**: OpenAI API for intelligent responses
 
 ## Setup
 
@@ -34,7 +54,7 @@ Blockchain Events → Event Indexer → MongoDB → API Endpoints
 npm install ethers node-cron mongoose
 ```
 
-### 2. Environment Configuration
+## Environment Configuration
 
 Copy `did-indexing.env.example` to `.env` and configure:
 
@@ -44,11 +64,30 @@ cp did-indexing.env.example .env
 
 Key configuration options:
 
-- `RPC_URL`: Blockchain RPC endpoint
-- `DID_REGISTRY_ADDRESS`: Deployed DID Registry contract address
-- `DID_STORAGE_ADDRESS`: Deployed DID Storage contract address
-- `MONGODB_URI`: MongoDB connection string
-- `AUTO_START_INDEXING`: Whether to start indexing automatically
+```env
+# Server Configuration
+PORT=3001
+NODE_ENV=production
+BACKEND_URL=http://backend:3000
+
+# AI Configuration
+OPENAI_API_KEY=your_openai_api_key
+OPENAI_MODEL=gpt-4
+THERAPY_PROMPT=You are a professional therapist...
+
+# Blockchain Configuration
+RPC_URL=https://rpc-amoy.polygon.technology
+DID_REGISTRY_ADDRESS=0x...
+DID_STORAGE_ADDRESS=0x...
+
+# Database Configuration
+MONGODB_URI=mongodb://admin:safepsy_password@mongodb:27017/safepsy?authSource=admin
+
+# Service Configuration
+AUTO_START_INDEXING=true
+ENABLE_CHATBOT=true
+LOG_LEVEL=info
+```
 
 ### 3. Start the Service
 
@@ -63,6 +102,42 @@ The service will:
 4. Start real-time event monitoring
 
 ## API Endpoints
+
+### AI Chatbot Endpoints
+
+#### POST `/api/chat`
+Send a message to the AI chatbot and receive a therapy-focused response.
+
+**Request Body:**
+```json
+{
+  "message": "I've been feeling anxious lately",
+  "userId": "user123",
+  "sessionId": "session456"
+}
+```
+
+**Response:**
+```json
+{
+  "success": true,
+  "data": {
+    "response": "I understand that anxiety can be challenging. Let's explore some techniques that might help...",
+    "sessionId": "session456",
+    "timestamp": "2024-01-01T00:00:00.000Z",
+    "messageId": "msg789"
+  }
+}
+```
+
+#### GET `/api/chat/history/:userId`
+Get conversation history for a user.
+
+#### POST `/api/chat/session`
+Start a new therapy session.
+
+#### DELETE `/api/chat/session/:sessionId`
+End a therapy session.
 
 ### Event Indexing Management
 
@@ -84,6 +159,7 @@ The service will:
 ### Statistics
 
 - `GET /api/did/stats` - Get indexing statistics
+- `GET /api/chat/stats` - Get chatbot usage statistics
 
 ## Event Types
 
@@ -172,11 +248,25 @@ The service provides detailed logging for:
 3. Add API endpoints in `did.js` routes
 4. Update TypeScript types in shared-types package
 
-### Testing
+## Available Scripts
 
-```bash
-npm test
-```
+### Development
+- `npm start` - Start production server
+- `npm run dev` - Development mode with file watching
+- `npm test` - Run tests
+- `npm run lint` - Code linting
+
+### Service Management
+- `npm run start:indexing` - Start only event indexing
+- `npm run start:chatbot` - Start only chatbot service
+- `npm run stop:indexing` - Stop event indexing
+- `npm run restart:indexing` - Restart event indexing
+
+### Testing
+- `npm test` - Run all tests
+- `npm run test:chatbot` - Test chatbot functionality
+- `npm run test:indexing` - Test event indexing
+- `npm run test:integration` - Integration tests
 
 ## Production Deployment
 

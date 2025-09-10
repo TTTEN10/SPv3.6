@@ -1,10 +1,26 @@
-# SafePsy Legal Pages
+# SafePsy Frontend - Legal Pages & UI Components
 
-This document describes the legal pages implemented for the SafePsy platform.
+This document describes the frontend implementation for the SafePsy platform, including legal pages, UI components, and the integration with shadcn/ui and MCP server.
 
 ## Overview
 
-SafePsy has implemented comprehensive Terms of Service and Privacy Policy pages that emphasize the platform's commitment to data privacy through advanced smart contract technology, complying with international standards including RGPD, ISO, APA, and EFPA.
+SafePsy frontend is a modern React application built with comprehensive legal compliance, responsive design, and integration with the SafePsy ecosystem. The application emphasizes data privacy through advanced smart contract technology, complying with international standards including RGPD, ISO, APA, and EFPA.
+
+## Architecture
+
+### Core Technologies
+- **React 18.2.0**: Modern React with hooks and functional components
+- **Tailwind CSS 3.3.0**: Utility-first CSS framework
+- **Shadcn/UI**: Modern component library with accessibility
+- **React Router**: Client-side routing
+- **Web3 Integration**: MetaMask and WalletConnect support
+
+### Component Structure
+- **Legal Pages**: Terms of Service and Privacy Policy
+- **UI Components**: Reusable shadcn/ui components
+- **Web3 Integration**: Wallet connection and DID management
+- **Responsive Design**: Mobile-first approach
+- **Accessibility**: WCAG 2.1 compliance
 
 ## Pages Implemented
 
@@ -107,6 +123,61 @@ The pages include comprehensive contact information:
 - **Legal Matters**: legal@safepsy.com
 - **Data Protection Officer**: dpo@safepsy.com
 
+## Available Scripts
+
+### Development
+- `npm start` - Start development server
+- `npm run build` - Build for production
+- `npm test` - Run tests
+- `npm run lint` - Code linting
+- `npm run lint:fix` - Fix linting issues
+
+### Shadcn/UI Management
+- `npx shadcn-ui@latest add [component]` - Add new component
+- `npx shadcn-ui@latest init` - Initialize shadcn/ui
+- `npx shadcn-ui@latest diff` - Check for updates
+
+### MCP Server Integration
+The frontend integrates with the MCP server for programmatic component management:
+- Automatic component addition
+- Component code retrieval
+- Project initialization
+- Component listing and management
+
+## Installation and Setup
+
+### 1. Install Dependencies
+```bash
+npm install
+```
+
+### 2. Initialize Shadcn/UI
+```bash
+npx shadcn-ui@latest init
+```
+
+### 3. Add Components
+```bash
+# Add button component
+npx shadcn-ui@latest add button
+
+# Add card component
+npx shadcn-ui@latest add card
+
+# Add input component
+npx shadcn-ui@latest add input
+```
+
+### 4. Start Development Server
+```bash
+npm start
+```
+
+### 5. Build for Production
+```bash
+npm run build
+```
+
 ## Implementation Notes
 
 - All pages are built with React and use React Router for navigation
@@ -115,6 +186,8 @@ The pages include comprehensive contact information:
 - Content is comprehensive and legally sound
 - Pages are accessible and user-friendly
 - Mobile-responsive design ensures accessibility across devices
+- Shadcn/UI integration provides modern, accessible components
+- MCP server enables programmatic component management
 
 ## Future Enhancements
 
@@ -125,3 +198,9 @@ Potential future improvements could include:
 - Integration with cookie consent management
 - Accessibility improvements (ARIA labels, screen reader support)
 - Print-friendly versions of the legal pages
+- Progressive Web App (PWA) features
+- Offline functionality
+- Advanced Web3 wallet integrations
+- DID management interface
+- Real-time blockchain event display
+- Advanced component library expansion

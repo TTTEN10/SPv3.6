@@ -1,46 +1,181 @@
-# Shadcn MCP Server Integration
+# SafePsy Shadcn MCP Server Integration
 
-This project now includes a Model Context Protocol (MCP) server for managing shadcn/ui components. The MCP server allows you to programmatically add, list, and manage shadcn/ui components in your React application.
+This document describes the Model Context Protocol (MCP) server integration for managing shadcn/ui components in the SafePsy platform. The MCP server enables programmatic component management, automated UI development, and seamless integration with AI assistants.
 
-## Features
+## Overview
 
-- **Add Components**: Automatically add shadcn/ui components to your project
-- **List Components**: View all available components in your project
-- **Initialize shadcn/ui**: Set up shadcn/ui configuration in a new project
-- **Get Component Code**: Retrieve the source code for any component
+The SafePsy MCP server provides a comprehensive solution for managing shadcn/ui components programmatically. It enables developers and AI assistants to add, manage, and retrieve UI components without manual intervention, streamlining the development process.
 
-## Setup
+## Architecture
 
-### 1. Frontend Configuration
+### Core Components
+- **MCP Server**: Node.js server implementing MCP protocol
+- **Component Manager**: Handles shadcn/ui component operations
+- **File System Interface**: Manages component files and configurations
+- **Configuration Handler**: Manages shadcn/ui project setup
+- **TypeScript Integration**: Full TypeScript support for type safety
 
-The frontend is already configured with:
-- Tailwind CSS with shadcn/ui theme variables
-- Component utilities (`cn` function)
-- Basic Button component example
-- Proper directory structure (`src/components/ui/`, `src/lib/utils.js`)
+### Supported Operations
+- **add_component**: Add new shadcn/ui components
+- **list_components**: List available components in the project
+- **init_shadcn**: Initialize shadcn/ui configuration
+- **get_component_code**: Retrieve component source code
+- **update_component**: Update existing components
+- **remove_component**: Remove components from project
 
-### 2. MCP Server
+## Installation and Setup
 
-The MCP server is located in `/mcp-server/` and provides the following tools:
+### Prerequisites
+- Node.js 18+
+- npm 8+
+- Git
+- Access to shadcn/ui registry
 
-#### Available Tools
+### 1. Install MCP Server Dependencies
+```bash
+cd mcp-server
+npm install
+```
 
-1. **add_component**
-   - Adds a new shadcn/ui component to the project
-   - Parameters: `component` (string), `projectPath` (string)
-   - Example: Add a card component
+### 2. Configure MCP Server
+```bash
+# Update mcp-config.json
+cat > mcp-config.json << EOF
+{
+  "mcpServers": {
+    "shadcn": {
+      "command": "node",
+      "args": ["/path/to/mcp-server/index.js"],
+      "env": {
+        "NODE_ENV": "production",
+        "LOG_LEVEL": "info",
+        "COMPONENT_REGISTRY_URL": "https://ui.shadcn.com"
+      }
+    }
+  }
+}
+EOF
+```
 
-2. **list_components**
-   - Lists all available components in the project
-   - Parameters: `projectPath` (string)
+### 3. Initialize Frontend Project
+```bash
+cd frontend
 
-3. **init_shadcn**
-   - Initializes shadcn/ui configuration
-   - Parameters: `projectPath` (string)
+# Install shadcn/ui dependencies
+npm install @radix-ui/react-slot class-variance-authority clsx tailwind-merge
 
-4. **get_component_code**
-   - Retrieves the source code for a specific component
-   - Parameters: `component` (string), `projectPath` (string)
+# Initialize shadcn/ui
+npx shadcn-ui@latest init
+
+# Verify setup
+ls -la components.json
+ls -la src/lib/utils.js
+```
+
+### 4. Start MCP Server
+```bash
+cd mcp-server
+
+# Development mode
+npm run dev
+
+# Production mode
+npm start
+```
+
+## Available Scripts
+
+### MCP Server
+- `npm start` - Start production server
+- `npm run dev` - Development mode with file watching
+- `npm test` - Run tests
+- `npm run lint` - Code linting
+
+### Frontend Integration
+- `npm start` - Start React development server
+- `npm run build` - Build for production
+- `npm test` - Run tests
+- `npm run lint` - Code linting
+
+## MCP Server Tools
+
+### 1. add_component
+Adds a new shadcn/ui component to the project.
+
+**Parameters:**
+- `component` (string): Component name (e.g., "button", "card", "input")
+- `projectPath` (string): Path to the frontend project
+
+**Example:**
+```bash
+curl -X POST http://localhost:3000/mcp/tools/add_component \
+  -H "Content-Type: application/json" \
+  -d '{
+    "component": "button",
+    "projectPath": "/path/to/frontend"
+  }'
+```
+
+### 2. list_components
+Lists all available components in the project.
+
+**Parameters:**
+- `projectPath` (string): Path to the frontend project
+
+**Example:**
+```bash
+curl -X POST http://localhost:3000/mcp/tools/list_components \
+  -H "Content-Type: application/json" \
+  -d '{
+    "projectPath": "/path/to/frontend"
+  }'
+```
+
+### 3. init_shadcn
+Initializes shadcn/ui configuration in a new project.
+
+**Parameters:**
+- `projectPath` (string): Path to the frontend project
+
+**Example:**
+```bash
+curl -X POST http://localhost:3000/mcp/tools/init_shadcn \
+  -H "Content-Type: application/json" \
+  -d '{
+    "projectPath": "/path/to/frontend"
+  }'
+```
+
+### 4. get_component_code
+Retrieves the source code for a specific component.
+
+**Parameters:**
+- `component` (string): Component name
+- `projectPath` (string): Path to the frontend project
+
+**Example:**
+```bash
+curl -X POST http://localhost:3000/mcp/tools/get_component_code \
+  -H "Content-Type: application/json" \
+  -d '{
+    "component": "button",
+    "projectPath": "/path/to/frontend"
+  }'
+```
+
+### 5. update_component
+Updates an existing component with the latest version.
+
+**Parameters:**
+- `component` (string): Component name
+- `projectPath` (string): Path to the frontend project
+
+### 6. remove_component
+Removes a component from the project.
+
+**Parameters:**
+- `component` (string): Component name
+- `projectPath` (string): Path to the frontend project
 
 ### 3. Configuration
 
@@ -124,33 +259,101 @@ import { Button } from './components/ui/button';
 <Button size="lg">Large Button</Button>
 ```
 
-## Development
+## Security Considerations
 
-To add new components or modify existing ones:
+### Access Control
+- **Authentication**: Secure MCP server access
+- **Authorization**: Role-based component management
+- **Path Validation**: Prevent directory traversal attacks
+- **Input Sanitization**: Validate all component names and paths
 
-1. Use the MCP server tools to add components
-2. Or manually create component files in `src/components/ui/`
-3. Import and use components in your React components
-4. Customize styling using Tailwind CSS classes
+### File System Security
+- **Permission Validation**: Check file system permissions
+- **Path Restrictions**: Limit operations to project directories
+- **Backup Creation**: Automatic backups before modifications
+- **Rollback Support**: Ability to revert changes
 
-## Dependencies
+### Network Security
+- **HTTPS**: Secure communication in production
+- **Rate Limiting**: Prevent abuse and DoS attacks
+- **Input Validation**: Comprehensive parameter validation
+- **Error Handling**: Secure error messages
 
-### Frontend
-- React 18.2.0
-- Tailwind CSS 3.3.0
-- class-variance-authority
-- @radix-ui/react-slot
-- clsx
+## Monitoring and Maintenance
 
-### MCP Server
-- @modelcontextprotocol/sdk
-- fs-extra
-- glob
+### Health Monitoring
+- **Service Health**: MCP server status monitoring
+- **Component Status**: Component availability tracking
+- **Performance Metrics**: Response time and throughput
+- **Error Tracking**: Comprehensive error logging
 
-## Next Steps
+### Maintenance Procedures
+- **Regular Updates**: Keep components up to date
+- **Security Patches**: Apply security updates promptly
+- **Performance Optimization**: Monitor and optimize performance
+- **Documentation Updates**: Keep documentation current
 
-1. Test the MCP server integration
-2. Add more shadcn/ui components as needed
-3. Customize the theme and styling
-4. Integrate with your AI assistant of choice
-5. Build out your SafePsy application UI
+## Troubleshooting
+
+### Common Issues
+
+#### MCP Server Won't Start
+```bash
+# Check Node.js version
+node --version
+
+# Check dependencies
+npm list
+
+# Check port availability
+netstat -tulpn | grep :3000
+
+# Check logs
+npm run dev
+```
+
+#### Component Addition Failures
+```bash
+# Verify project path
+ls -la /path/to/frontend
+
+# Check components.json
+cat /path/to/frontend/components.json
+
+# Verify UI directory
+ls -la /path/to/frontend/src/components/ui/
+
+# Check permissions
+ls -la /path/to/frontend/src/components/
+```
+
+#### Configuration Issues
+```bash
+# Verify components.json format
+cat frontend/components.json | jq .
+
+# Check Tailwind configuration
+cat frontend/tailwind.config.js
+
+# Verify PostCSS configuration
+cat frontend/postcss.config.js
+```
+
+## Contact Information
+
+### Development Team
+- **MCP Server Lead**: mcp@safepsy.com
+- **Frontend Team**: frontend@safepsy.com
+- **DevOps Team**: devops@safepsy.com
+
+### Emergency Contacts
+- **On-Call Engineer**: +1-XXX-XXX-XXXX
+- **MCP Support**: mcp-support@safepsy.com
+- **Technical Lead**: tech-lead@safepsy.com
+
+---
+
+**Last Updated**: $(date)
+**Version**: 1.0
+**Next Review**: $(date -d "+3 months")
+**Approved By**: MCP Server Lead
